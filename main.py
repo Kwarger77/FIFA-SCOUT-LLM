@@ -2,10 +2,10 @@ from langchain_ollama.llms import OllamaLLM
 from langchain_core.prompts import ChatPromptTemplate
 from vector import retriever
 
-# Load up the LLM
+# loading up the llm. Decided to try with a locally run llama3.2 model
 model = OllamaLLM(model="llama3.2")
 
-# Prompt template that makes the AI act like a football agent
+#Here i use contextual and role prompting 
 template ="""
 You are an experienced football agent with more than 20 years of experience in the industry. 
 Your task is to provide advice to professional teams on player acquisitions, contract negotiations, and market trends. 
@@ -21,7 +21,7 @@ prompt = ChatPromptTemplate.from_template(template)
 # Chain the prompt and model together
 chain = prompt | model
 
-# Main chat loop
+# just a basic main chat loop. Nothing fancy
 while True:
     print("\n\n========================================")
     question = input("Let's start searching for prospects! (bye to quit): ")
@@ -31,10 +31,10 @@ while True:
     if question == "bye":
         break
 
-    # Get relevant players from the vector database
+    # Getting  relevant players from the vector database i set up
     reviews = retriever.invoke(question)
     
-    # Generate response using the chain
+    # basically generating a response using the chain
     result = chain.invoke({"playerbase": reviews , "questions": question})
 
     print(result)
